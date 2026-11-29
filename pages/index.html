@@ -29,6 +29,7 @@ h1,h2,h3,.disp{font-family:"Space Grotesk",sans-serif}
 [class~="bg-[var(--acc)]"],[class~="bg-[var(--ok)]"],[class~="bg-[var(--bad)]"],[class~="bg-[#b45cff]"],.btn,.srv:hover,.srv.on,.toast{color:#fff}
 .srv.on::before{background:var(--acc)}
 </style>
+<link rel="stylesheet" href="/assets/app-modals.css">
 <script src="https://cdn.moda.app/runtime-libs/tailwind-browser-4.1.13-index.global.min.js"></script><style data-moda-export-fonts="true">@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-thin.ttf") format("truetype"); font-style: normal; font-weight: 100; font-display: swap; }
 @font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-thinitalic.ttf") format("truetype"); font-style: italic; font-weight: 100; font-display: swap; }
 @font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-extralight.ttf") format("truetype"); font-style: normal; font-weight: 200; font-display: swap; }
@@ -63,7 +64,7 @@ h1,h2,h3,.disp{font-family:"Space Grotesk",sans-serif}
     <div class="srv on" title="Robotics Club">RC</div>
     <div class="w-8 h-[2px] bg-[var(--line)] my-1"></div>
     <div class="srv" title="Design Society">DS</div><div class="srv" title="Startup Cell">SC</div>
-    <div class="srv text-[var(--ok)] text-2xl" title="Add org">+</div>
+    <div id="add-org" class="srv text-[var(--ok)] text-2xl" title="Add org" role="button" tabindex="0" aria-label="Add a new workspace">+</div>
   </aside>
   <!-- channel sidebar -->
   <aside class="hidden md:flex flex-col w-60 bg-[var(--side)]">
@@ -174,6 +175,7 @@ h1,h2,h3,.disp{font-family:"Space Grotesk",sans-serif}
 
 
 <div id="toast" class="toast"></div>
+<script src="/assets/app-modals.js"></script>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
