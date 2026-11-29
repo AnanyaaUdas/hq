@@ -81,3 +81,7 @@
 .specimen{border-radius:16px;padding:28px;display:flex;align-items:center;justify-content:center;min-height:120px;border:1px solid var(--line)}
 .specimen-label{font-size:12px;color:var(--mut);margin-top:8px}
 .clearspace{outline:1px dashed var(--acc2);outline-offset:14px;display:inline-block}
+
+/* Site name beside the logo in headers */
+.site-name{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;letter-spacing:.15em;color:var(--txt);white-space:nowrap}
+.site-name span{color:var(--acc2)}
