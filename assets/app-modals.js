@@ -389,7 +389,7 @@
   }
 
   function openFor(name) {
-    if (name === ME_HANDLE) openMyProfile();
+    if (name === ME_HANDLE) window.location.href = '/profile/';
     else openProfile(name);
   }
 

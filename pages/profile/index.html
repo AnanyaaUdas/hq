@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My profile | SynergizeHQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/synergize.css">
+<link rel="stylesheet" href="/assets/profile.css">
+</head><body style="margin:0;background:#f7f8fb">
+
+<header class="site-header">
+  <a href="/" class="logo-lockup" aria-label="SynergizeHQ home"><img src="/images/d820b18d-195b-4c96-bdcc-18243628d312.png" alt="SynergizeHQ"></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/features/meetings">Video Meetings</a>
+    <a href="/features/chat">Department Chat</a>
+    <a href="/features/tasks">Task Board</a>
+    <a href="/features/decisions">Announcements &amp; Decisions</a>
+    <a href="/people/">Who uses it</a>
+  </nav>
+  <a href="/#demo" class="btn-cta">Back to HQ</a>
+</header>
+
+<main class="pf-wrap">
+  <a href="/#demo" class="pf-back">← Back to HQ</a>
+
+  <section class="pf-card" aria-labelledby="pf-name-view">
+    <div class="pf-banner" id="pf-banner"></div>
+    <div class="pf-head">
+      <div class="pf-avatar-wrap">
+        <div class="pf-avatar" id="pf-avatar">A</div>
+        <span class="pf-dot" id="pf-dot" title=""></span>
+      </div>
+      <div class="pf-title">
+        <h1 id="pf-name-view">Aisha</h1>
+        <p class="pf-handle" id="pf-handle">@aisha</p>
+        <p class="pf-custom" id="pf-custom"></p>
+      </div>
+      <button class="pf-btn pf-btn-primary" id="pf-edit-open" type="button" aria-controls="pf-edit" aria-expanded="false">Edit profile</button>
+    </div>
+
+    <div class="pf-body" id="pf-view">
+      <div class="pf-grid">
+        <div class="pf-box">
+          <h2>About me</h2>
+          <p id="pf-about"></p>
+        </div>
+        <div class="pf-box">
+          <h2>Role</h2>
+          <p id="pf-role"></p>
+          <div class="pf-chips" id="pf-chips"></div>
+        </div>
+        <div class="pf-box">
+          <h2>Status</h2>
+          <p id="pf-status-label"></p>
+        </div>
+        <div class="pf-box">
+          <h2>Member since</h2>
+          <p id="pf-since"></p>
+        </div>
+      </div>
+    </div>
+
+    <form class="pf-body pf-edit" id="pf-edit" hidden novalidate>
+      <h2 class="pf-edit-title">Edit profile</h2>
+      <p class="pf-sub">Changes are saved in this browser and show up in your HQ sidebar.</p>
+
+      <div class="pf-fields">
+        <div class="pf-field">
+          <label for="f-name">Display name</label>
+          <input id="f-name" maxlength="32" required>
+          <span class="pf-err" id="f-name-err" hidden>Add a display name.</span>
+        </div>
+        <div class="pf-field">
+          <label for="f-custom">Custom status</label>
+          <input id="f-custom" maxlength="60" placeholder="e.g. In the lab until 6">
+        </div>
+        <div class="pf-field">
+          <label for="f-status">Status</label>
+          <select id="f-status"></select>
+        </div>
+        <div class="pf-field">
+          <label for="f-role">Role</label>
+          <input id="f-role" maxlength="48">
+        </div>
+        <div class="pf-field pf-full">
+          <label for="f-about">About me</label>
+          <textarea id="f-about" maxlength="160" rows="3"></textarea>
+          <span class="pf-count"><span id="f-about-count">0</span>/160</span>
+        </div>
+        <div class="pf-field pf-full">
+          <span class="pf-label-text" id="f-banner-label">Banner colour</span>
+          <div class="pf-swatches" role="radiogroup" aria-labelledby="f-banner-label" id="f-swatches"></div>
+        </div>
+      </div>
+
+      <div class="pf-actions">
+        <button type="button" class="pf-btn pf-btn-ghost" id="f-cancel">Cancel</button>
+        <button type="submit" class="pf-btn pf-btn-primary">Save changes</button>
+      </div>
+    </form>
+  </section>
+
+  <p class="pf-note">Only you can see these edits. They are saved in this browser, not on a server.</p>
+</main>
+
+<div id="toast" class="pf-toast" role="status" aria-live="polite"></div>
+<script src="/assets/profile.js"></script>
+</body></html>
