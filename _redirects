@@ -1,1 +1,5 @@
 /  /pages/index.html  200
+/profile/  /pages/profile/index.html  200
+/people/  /pages/people/index.html  200
+/brand/logo/  /pages/brand/logo/index.html  200
+/features/*  /pages/features/:splat  200
