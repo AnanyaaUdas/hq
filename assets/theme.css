@@ -1,0 +1,9 @@
+:root{--rail:#e3e5ec;--side:#f2f3f7;--main:#ffffff;--card:#e8eaf0;--line:#d9dce5;--txt:#1d2130;--mut:#5c6378;--acc:#4f6bff;--acc2:#3b82f6;--ok:#3ba55d;--warn:#f0b232;--bad:#ed4245}
+body{background:#f7f8fb;color:var(--txt);font-family:"DM Sans",sans-serif}
+h1,h2,h3,.disp{font-family:"Space Grotesk",sans-serif}
+.glow{background:radial-gradient(60% 50% at 50% 0%,rgba(79,107,255,.16),transparent 70%)}
+.btn{background:var(--acc);color:#fff;border-radius:10px;padding:.75rem 1.4rem;font-weight:700;transition:.2s;display:inline-block}
+.btn:hover{background:#6a82ff}
+.tag{font-size:.7rem;padding:.1rem .45rem;border-radius:4px;font-weight:700}
+.ch{display:flex;gap:.5rem;align-items:center;padding:.4rem .6rem;border-radius:6px;color:var(--mut)}
+.ch.on{background:#4f6bff1f;color:var(--txt);font-weight:700}

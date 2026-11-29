@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SynergizeHQ | Meetings, chat &amp; tasks in one HQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--rail:#e3e5ec;--side:#f2f3f7;--main:#ffffff;--card:#e8eaf0;--line:#d9dce5;--txt:#1d2130;--mut:#5c6378;--acc:#4f6bff;--acc2:#3b82f6;--ok:#3ba55d;--warn:#f0b232;--bad:#ed4245}
+body{background:#f7f8fb;color:var(--txt);font-family:"DM Sans",sans-serif}
+h1,h2,h3,.disp{font-family:"Space Grotesk",sans-serif}
+.glow{background:radial-gradient(60% 50% at 50% 0%,rgba(79,107,255,.16),transparent 70%)}
+.btn{background:var(--acc);border-radius:10px;padding:.75rem 1.4rem;font-weight:700;transition:.2s}
+.btn:hover{background:#6a82ff;transform:translateY(-1px)}
+.srv{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--card);transition:.2s;cursor:pointer;position:relative}
+.srv:hover,.srv.on{border-radius:16px;background:var(--acc)}
+.srv.on::before{content:"";position:absolute;left:-12px;width:4px;height:36px;border-radius:0 4px 4px 0;background:#fff}
+.ch{display:flex;gap:.5rem;align-items:center;padding:.4rem .6rem;border-radius:6px;color:var(--mut);cursor:pointer;font-size:.92rem}
+.ch:hover{background:#1d21300d;color:var(--txt)}.ch.on{background:#4f6bff1f;color:#1d2130;font-weight:700}
+.msg:hover{background:#1d213008}.msg:hover .acts{opacity:1}
+.acts{opacity:0;transition:.15s}@media(hover:none),(max-width:767px){.acts{opacity:1}}
+.tag{font-size:.7rem;padding:.1rem .45rem;border-radius:4px;font-weight:700}
+.col{background:var(--side);border-radius:12px;padding:.75rem;min-width:220px}
+.task{background:var(--card);border-radius:8px;padding:.7rem;margin-top:.5rem;font-size:.88rem;border:1px solid transparent;cursor:grab}
+.task:hover{border-color:var(--acc)}
+.view{display:none}.view.on{display:flex}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--ok);color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-weight:700;transition:.3s;z-index:50;opacity:0;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#2c3247;border-radius:8px}
+[class~="bg-[var(--acc)]"],[class~="bg-[var(--ok)]"],[class~="bg-[var(--bad)]"],[class~="bg-[#b45cff]"],.btn,.srv:hover,.srv.on,.toast{color:#fff}
+.srv.on::before{background:var(--acc)}
+</style>
+<script src="https://cdn.moda.app/runtime-libs/tailwind-browser-4.1.13-index.global.min.js"></script><style data-moda-export-fonts="true">@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-thin.ttf") format("truetype"); font-style: normal; font-weight: 100; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-thinitalic.ttf") format("truetype"); font-style: italic; font-weight: 100; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-extralight.ttf") format("truetype"); font-style: normal; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-extralightitalic.ttf") format("truetype"); font-style: italic; font-weight: 200; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-light.ttf") format("truetype"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-lightitalic.ttf") format("truetype"); font-style: italic; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-italic.ttf") format("truetype"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-medium.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-mediumitalic.ttf") format("truetype"); font-style: italic; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-semibold.ttf") format("truetype"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-semibolditalic.ttf") format("truetype"); font-style: italic; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-bold.ttf") format("truetype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-bolditalic.ttf") format("truetype"); font-style: italic; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-extrabold.ttf") format("truetype"); font-style: normal; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-extrabolditalic.ttf") format("truetype"); font-style: italic; font-weight: 800; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-black.ttf") format("truetype"); font-style: normal; font-weight: 900; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url("../fonts/dmsans-blackitalic.ttf") format("truetype"); font-style: italic; font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url("../fonts/spacegrotesk-wght--light.ttf") format("truetype"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url("../fonts/spacegrotesk-wght--regular.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url("../fonts/spacegrotesk-wght--medium.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url("../fonts/spacegrotesk-wght--semibold.ttf") format("truetype"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url("../fonts/spacegrotesk-wght--bold.ttf") format("truetype"); font-style: normal; font-weight: 700; font-display: swap; }</style></head>
+<body>
+
+
+<!-- APP MOCKUP -->
+<section id="demo" class="max-w-7xl mx-auto px-3 md:px-5 pb-20">
+<div class="rounded-2xl overflow-hidden border border-[var(--line)] shadow-[0_30px_80px_-20px_rgba(79,107,255,.3)] flex h-[680px] text-[15px]">
+  <!-- server rail -->
+  <aside class="hidden sm:flex flex-col items-center gap-2 py-3 px-3 bg-[var(--rail)]">
+    <div class="srv on" title="Robotics Club">RC</div>
+    <div class="w-8 h-[2px] bg-[var(--line)] my-1"></div>
+    <div class="srv" title="Design Society">DS</div><div class="srv" title="Startup Cell">SC</div>
+    <div class="srv text-[var(--ok)] text-2xl" title="Add org">+</div>
+  </aside>
+  <!-- channel sidebar -->
+  <aside class="hidden md:flex flex-col w-60 bg-[var(--side)]">
+    <div class="px-4 h-12 flex items-center font-bold border-b border-[var(--line)]">Robotics Club ▾</div>
+    <div class="flex-1 overflow-y-auto p-2 space-y-4">
+      <div><p class="px-2 text-[11px] font-bold uppercase text-[var(--mut)] mb-1">Workspace</p>
+        <div class="ch" data-v="board"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg> Task board</div>
+        <div class="ch" data-v="meet"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg> Meetings</div>
+        <div class="ch" data-v="ann"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 13v-2Z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg> decisions</div>
+        <div class="ch" data-v="ooo"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18M10 16l4-4M14 16l-4-4"></path></svg> out-of-office</div></div>
+      <div><p class="px-2 text-[11px] font-bold uppercase text-[var(--mut)] mb-1">Departments</p>
+        <div class="ch on" data-v="chat"># hardware</div>
+        <div class="ch" data-v="chat"># software</div>
+        <div class="ch" data-v="chat"># sponsorship</div>
+        <div class="ch opacity-50"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> # core-leads</div></div>
+    </div>
+    <div class="h-14 bg-[#e8eaf0] flex items-center gap-2 px-3">
+      <div class="w-8 h-8 rounded-full bg-[var(--acc)] grid place-items-center font-bold text-sm relative">A<span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[var(--ok)] border-2 border-[#e8eaf0]"></span></div>
+      <div class="text-sm leading-tight"><b>Aisha</b><br><span class="text-[var(--mut)] text-xs">Dept Lead · Hardware</span></div>
+    </div>
+  </aside>
+
+  <!-- main -->
+  <main class="flex-1 bg-[var(--main)] flex flex-col min-w-0">
+    <div class="h-12 px-4 flex items-center gap-3 border-b border-[var(--line)] shrink-0">
+      <b id="title" class="whitespace-nowrap"># hardware</b><span id="sub" class="hidden md:inline text-[var(--mut)] text-sm truncate">Hardware department · RBAC: members + leads</span>
+      <div class="ml-auto flex md:hidden gap-1 text-xs">
+        <button class="mtab px-2 py-1 rounded bg-[var(--card)]" data-v="chat">Chat</button><button class="mtab px-2 py-1 rounded bg-[var(--card)]" data-v="board">Board</button><button class="mtab px-2 py-1 rounded bg-[var(--card)]" data-v="meet">Meet</button><button class="mtab px-2 py-1 rounded bg-[var(--card)]" data-v="ann">News</button><button class="mtab px-2 py-1 rounded bg-[var(--card)]" data-v="ooo">OOO</button>
+      </div>
+    </div>
+
+    <!-- CHAT -->
+    <section id="v-chat" class="view on flex-col flex-1 min-h-0">
+      <div id="msgs" class="flex-1 overflow-y-auto py-4 space-y-1"></div>
+      <form id="cf" class="p-4 pt-0"><input id="ci" class="w-full bg-[var(--card)] rounded-lg px-4 py-3 outline-none placeholder:text-[var(--mut)]" placeholder="Message #hardware — try it, then hover a message → Convert to Task"></form>
+    </section>
+
+    <!-- BOARD -->
+    <section id="v-board" class="view flex-col flex-1 min-h-0 p-4 gap-4 overflow-auto">
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex bg-[var(--side)] rounded-lg p-1 text-sm"><button class="px-3 py-1 rounded bg-[var(--acc)]">Hardware</button><button class="px-3 py-1 text-[var(--mut)]">Org-wide</button></div>
+        <div class="ml-auto flex items-center gap-3 text-sm text-[var(--mut)]"><div id="pie" class="w-10 h-10 rounded-full"></div><span id="pieL"></span></div>
+      </div>
+      <div id="cols" class="flex gap-3 overflow-x-auto pb-2"></div>
+      <div class="bg-[var(--side)] rounded-xl p-3 text-sm"><p class="font-bold mb-2 text-[var(--mut)] text-xs uppercase">Activity history</p><ul id="hist" class="space-y-1 text-[var(--mut)]"></ul></div>
+    </section>
+
+    <!-- MEET -->
+    <section id="v-meet" class="view flex-col lg:flex-row flex-1 min-h-0 p-4 gap-4 overflow-auto">
+      <div class="flex-1 flex flex-col gap-3">
+        <div class="grid grid-cols-2 gap-3 flex-1">
+          <div class="rounded-xl bg-gradient-to-br from-[#2b3570] to-[#1a1f3a] grid place-items-center relative min-h-[120px] ring-2 ring-[var(--ok)]"><div class="w-16 h-16 rounded-full bg-[var(--acc)] grid place-items-center text-2xl font-bold">A</div><span class="absolute bottom-2 left-2 text-xs bg-black/50 text-white px-2 py-0.5 rounded">Aisha (host)</span></div>
+          <div class="rounded-xl bg-gradient-to-br from-[#3a2b55] to-[#1d1a33] grid place-items-center relative min-h-[120px]"><div class="w-16 h-16 rounded-full bg-[#b45cff] grid place-items-center text-2xl font-bold">R</div><span class="absolute bottom-2 left-2 text-xs bg-black/50 text-white px-2 py-0.5 rounded">Ram</span></div>
+          <div class="rounded-xl bg-gradient-to-br from-[#1f4a3a] to-[#162a25] grid place-items-center relative min-h-[120px]"><div class="w-16 h-16 rounded-full bg-[var(--ok)] grid place-items-center text-2xl font-bold">K</div><span class="absolute bottom-2 left-2 text-xs bg-black/50 text-white px-2 py-0.5 rounded">Karthik</span></div>
+          <div class="rounded-xl bg-gradient-to-br from-[#4a3a1f] to-[#2a2316] grid place-items-center relative min-h-[120px]"><div class="w-16 h-16 rounded-full bg-[var(--warn)] grid place-items-center text-2xl font-bold text-black">M</div><span class="absolute bottom-2 left-2 text-xs bg-black/50 text-white px-2 py-0.5 rounded">Meera</span></div>
+        </div>
+        <div class="flex justify-center gap-3"><button class="w-11 h-11 rounded-full bg-[var(--card)] grid place-items-center"><svg class="w-5 h-5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M19 10a7 7 0 0 1-14 0M12 19v3"></path></svg></button><button class="w-11 h-11 rounded-full bg-[var(--card)] grid place-items-center"><svg class="w-5 h-5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></button><button class="w-11 h-11 rounded-full bg-[var(--card)] grid place-items-center"><svg class="w-5 h-5 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></button><button class="px-5 h-11 rounded-full bg-[var(--bad)] font-bold">Leave</button></div>
+      </div>
+      <div class="lg:w-72 bg-[var(--side)] rounded-xl p-4 text-sm">
+        <p class="font-bold mb-1">Agenda · Weekly sync</p><p class="text-xs text-[var(--mut)] mb-3">Auto-populated from the task board</p>
+        <p class="text-[11px] uppercase font-bold text-[var(--mut)]">Topics</p>
+        <ul class="mb-3 mt-1 space-y-1"><li>• Competition chassis review</li><li>• Budget for sensors</li></ul>
+        <p class="text-[11px] uppercase font-bold text-[var(--mut)]">Rollover action items</p>
+        <ul id="roll" class="mt-1 space-y-1"></ul>
+      </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section id="v-ann" class="view flex-col flex-1 min-h-0 p-4 gap-3 overflow-auto">
+      <p class="text-sm text-[var(--mut)]"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Only admins and department leads can post here.</p>
+      <div class="bg-[var(--side)] rounded-xl p-4 border border-[var(--line)]">
+        <div class="flex items-center gap-2 mb-2"><span class="tag bg-[var(--acc)]">DECISION</span><span class="text-xs text-[var(--mut)]">Software dept · Nov 20</span></div>
+        <h3 class="font-bold text-lg">We're moving all robot firmware to ROS 2.</h3>
+        <p class="text-[var(--mut)] text-sm mt-1">Hardware teams: new motor drivers must expose ROS 2 topics from Dec 1.</p>
+        <div class="flex items-center gap-3 mt-4 flex-wrap"><button id="ack" class="btn text-sm py-2">Acknowledge</button><span id="ackc" class="text-sm text-[var(--mut)]">14 of 22 have seen this</span></div>
+        <div class="mt-4 border-t border-[var(--line)] pt-3 text-sm"><p class="text-[var(--mut)] text-xs uppercase font-bold mb-1">Follow-up questions (1)</p><p><b>Meera:</b> Does this apply to the line-follower too?</p></div>
+      </div>
+      <div class="bg-[var(--side)] rounded-xl p-4 border border-[var(--line)] opacity-80">
+        <div class="flex items-center gap-2 mb-2"><span class="tag bg-[var(--warn)] text-black">ANNOUNCEMENT</span><span class="text-xs text-[var(--mut)]">Admin · Nov 18</span></div>
+        <h3 class="font-bold">Lab access hours extended to 10 PM during finals week.</h3>
+        <p class="text-sm text-[var(--ok)] mt-2">You acknowledged this</p>
+      </div>
+    </section>
+
+    <!-- OOO -->
+    <section id="v-ooo" class="view flex-col flex-1 min-h-0 p-4 gap-4 overflow-auto">
+      <div class="flex items-center justify-between"><h3 class="font-bold text-lg">October · Admin calendar</h3><span class="text-sm text-[var(--mut)]">Who's unavailable</span></div>
+      <div id="cal" class="grid grid-cols-7 gap-1 text-sm"></div>
+      <div class="bg-[var(--side)] rounded-xl p-3 text-sm flex items-center gap-3"><span class="w-3 h-3 rounded-full bg-[var(--warn)]"></span><b>Ram</b> · Oct 21 · Personal Reason</div>
+    </section>
+  </main>
+
+  <!-- members -->
+  <aside class="hidden xl:block w-56 bg-[var(--side)] p-4 text-sm space-y-4">
+    <div><p class="text-[11px] font-bold uppercase text-[var(--mut)] mb-2">Leads — 1</p><p class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-[var(--acc)] grid place-items-center text-xs font-bold">A</span>Aisha <span class="tag bg-[var(--acc)]/30 text-[var(--acc2)]">LEAD</span></p></div>
+    <div><p class="text-[11px] font-bold uppercase text-[var(--mut)] mb-2">Members — 3</p>
+      <p class="flex items-center gap-2 mb-2"><span class="w-7 h-7 rounded-full bg-[#b45cff] grid place-items-center text-xs font-bold">R</span>Ram <span class="text-xs text-[var(--warn)]"><svg class="w-4 h-4 inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18M10 16l4-4M14 16l-4-4"></path></svg> OOO</span></p>
+      <p class="flex items-center gap-2 mb-2"><span class="w-7 h-7 rounded-full bg-[var(--ok)] grid place-items-center text-xs font-bold">K</span>Karthik</p>
+      <p class="flex items-center gap-2"><span class="w-7 h-7 rounded-full bg-[var(--warn)] text-black grid place-items-center text-xs font-bold">M</span>Meera</p></div>
+  </aside>
+</div>
+<p class="text-center text-sm text-[var(--mut)] mt-4">Interactive mockup: switch channels, convert messages to tasks, move cards and acknowledge decisions.</p>
+</section>
+
+
+
+
+
+
+<div id="toast" class="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const users={Aisha:'#4f6bff',Ram:'#b45cff',Karthik:'#3ba55d',Meera:'#f0b232'};
+let msgs=[["Karthik","10:02","Chassis CAD v3 is uploaded to the drive"],["Aisha","10:05","@Ram can you order the LiDAR sensors before Friday?"],["Meera","10:07","Battery pack is still overheating, need someone to test the BMS."],["Ram","10:11","On it, will share quotes by tonight."]];
+let tasks=[{t:"Finalize chassis CAD",s:"Done",a:"Karthik"},{t:"Wire motor drivers",s:"In Progress",a:"Meera"},{t:"Calibrate IMU",s:"Blocked",a:"Ram"},{t:"Test line-follower",s:"To Do",a:"Karthik"}];
+let hist=["Karthik moved “Finalize chassis CAD” In Progress → Done"];
+const S=["To Do","In Progress","Blocked","Done"],C={"To Do":"#8b93ab","In Progress":"#4f6bff","Blocked":"#ed4245","Done":"#3ba55d"};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
+function rMsgs(){$('#msgs').innerHTML=msgs.map((m,i)=>`<div class="msg flex gap-3 px-4 py-2 relative"><div class="w-10 h-10 rounded-full shrink-0 grid place-items-center font-bold ${m[0]=='Meera'?'text-black':'text-white'}" style="background:${users[m[0]]}">${m[0][0]}</div><div class="min-w-0"><p><b style="color:${users[m[0]]}">${m[0]}</b> <span class="text-xs text-[var(--mut)]">Today ${m[1]}</span></p><p class="text-[#2e3345]">${m[2]}</p></div><div class="acts absolute right-4 -top-3 flex bg-[var(--side)] border border-[var(--line)] rounded-lg text-xs overflow-hidden"><button class="px-2 py-1 hover:bg-black/5">Forward</button><button class="px-2 py-1 hover:bg-black/5">Edit</button><button onclick="conv(${i})" class="px-2 py-1 bg-[var(--acc)] font-bold">Convert to Task</button></div></div>`).join('');$('#msgs').scrollTop=1e5}
+function conv(i){const m=msgs[i];tasks.push({t:m[2].replace(/@\w+\s?/,'').slice(0,48),s:"To Do",a:m[0]});hist.unshift(`Aisha converted a message from ${m[0]} into a task`);rAll();toast('Added to Hardware task board')}
+function rBoard(){$('#cols').innerHTML=S.map(s=>`<div class="col flex-1" ondragover="event.preventDefault()" ondrop="drop(event,'${s}')"><p class="text-xs font-bold uppercase flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background:${C[s]}"></span>${s} <span class="text-[var(--mut)]">${tasks.filter(t=>t.s==s).length}</span></p>${tasks.map((t,i)=>t.s!=s?'':`<div class="task" draggable="true" ondragstart="event.dataTransfer.setData('i',${i})"><p>${t.t}</p><div class="flex justify-between items-center mt-2 text-xs text-[var(--mut)]"><span>@${t.a}</span><button onclick="nxt(${i})" class="hover:text-[var(--txt)]">move →</button></div></div>`).join('')}</div>`).join('');
+ let acc=0,n=tasks.length;$('#pie').style.background='conic-gradient('+S.map(s=>{const a=acc;acc+=tasks.filter(t=>t.s==s).length/n*360;return `${C[s]} ${a}deg ${acc}deg`}).join(',')+')';
+ $('#pieL').textContent=`${tasks.filter(t=>t.s=='Done').length}/${n} done`;$('#hist').innerHTML=hist.slice(0,4).map(h=>`<li>• ${h}</li>`).join('');
+ $('#roll').innerHTML=tasks.filter(t=>t.s=='In Progress'||t.s=='Blocked').map(t=>`<li class="flex gap-2"><span class="tag" style="background:${C[t.s]}">${t.s=='Blocked'?'BLOCKED':'WIP'}</span>${t.t}</li>`).join('')}
+function mv(i,s){const o=tasks[i].s;if(o==s)return;tasks[i].s=s;hist.unshift(`Aisha moved “${tasks[i].t}” ${o} → ${s}`);rBoard()}
+function nxt(i){mv(i,S[(S.indexOf(tasks[i].s)+1)%4])}
+function drop(e,s){mv(+e.dataTransfer.getData('i'),s)}
+function rAll(){rMsgs();rBoard()}
+const titles={chat:null,board:["Task board","Hardware · visible to leads, admins & members"],meet:["Weekly sync","Live · 4 participants"],ann:["decisions","Acknowledged updates across departments"],ooo:["out-of-office","Absence calendar"]};
+function show(v,el){$$('.view').forEach(x=>x.classList.remove('on'));$('#v-'+v).classList.add('on');
+ if(v=='chat'){const n=el&&el.classList.contains('ch')?el.textContent.trim():'# hardware';$('#title').textContent=n;$('#sub').textContent=n.slice(2)+' department · RBAC: members + leads';$('#ci').placeholder='Message '+n+' — hover a message → Convert to Task'}else{$('#title').innerHTML=titles[v][0];$('#sub').textContent=titles[v][1]}
+ $$('.ch').forEach(c=>c.classList.remove('on'));if(el&&el.classList.contains('ch'))el.classList.add('on')}
+$$('.ch[data-v]').forEach(c=>c.onclick=()=>show(c.dataset.v,c));$$('.mtab').forEach(c=>c.onclick=()=>show(c.dataset.v));
+$$('.srv').forEach(s=>s.onclick=()=>toast('Switched to '+s.title));
+$('#cf').onsubmit=e=>{e.preventDefault();const v=$('#ci').value.trim();if(!v)return;const d=new Date();msgs.push(["Aisha",d.getHours()+":"+String(d.getMinutes()).padStart(2,'0'),v.replace(/</g,'&lt;')]);$('#ci').value='';rMsgs()};
+let acked=false;$('#ack').onclick=()=>{if(acked)return;acked=true;$('#ack').textContent='Acknowledged';$('#ack').style.background='#3ba55d';$('#ackc').textContent='15 of 22 have seen this · including you'};
+$('#cal').innerHTML=['S','M','T','W','T','F','S'].map(d=>`<div class="text-center text-xs text-[var(--mut)] py-1">${d}</div>`).join('')+'<div></div><div></div>'+Array.from({length:31},(_,i)=>`<div class="h-14 rounded-lg p-1.5 ${i+1==21?'bg-[var(--warn)]/20 ring-1 ring-[var(--warn)]':'bg-[var(--side)]'}"><span class="text-xs">${i+1}</span>${i+1==21?'<p class="text-[10px] text-[var(--warn)] font-bold truncate">Ram · OOO</p>':''}</div>`).join('');
+rAll();
+</script>
+
+</body></html>
